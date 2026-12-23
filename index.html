@@ -1,0 +1,2099 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>শ্যামা পূজা | CSSSC NSTU</title>
+<meta name="description" content="শ্যামা পূজা ও দীপাবলি উৎসব | Central Temple NSTU">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* =========================================
+   ROOT & RESET
+========================================= */
+:root {
+    --saffron: #e98728;
+    --orange: #f5a13b;
+    --deep-orange: #bd571c;
+    --brown: #63351f;
+    --dark-brown: #3d2117;
+    --gold: #d5a94c;
+    --gold-light: #f6dfa5;
+    --cream: #fff8ed;
+    --cream-dark: #f5ead9;
+    --white: #fff;
+    --text: #49382e;
+    --muted: #806e60;
+    --shadow: 0 12px 35px rgba(81, 43, 20, .10);
+    --shadow-hover: 0 20px 45px rgba(81, 43, 20, .18);
+    --radius: 22px;
+    --transition: .35s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Noto Sans Bengali", "Poppins", sans-serif;
+    color: var(--text);
+    background: #fffdf9;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.cream-section {
+    background: var(--cream);
+}
+
+/* =========================================
+   HEADER / NAVBAR
+========================================= */
+header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5000;
+    background: rgba(255, 250, 241, .96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(189, 87, 28, .12);
+    box-shadow: 0 4px 22px rgba(65, 35, 15, .07);
+}
+
+.navbar {
+    width: min(1300px, 94%);
+    min-height: 78px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.logo img {
+    width: 47px;
+    height: 47px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    color: var(--brown);
+    font-family: "Poppins", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-links a {
+    color: var(--brown);
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 13px;
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: white;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-orange));
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--cream-dark);
+    color: var(--brown);
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* =========================================
+   HERO
+========================================= */
+.hero {
+    min-height: 720px;
+    min-height: 70svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 125px 20px 75px;
+    background: linear-gradient(135deg, #3b1d12, #713817, #a94f1d);
+    overflow: hidden;
+}
+
+/* Hero image stays fully visible */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    opacity: .48;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(38, 17, 9, .78), rgba(70, 30, 10, .48), rgba(38, 17, 9, .78)),
+        radial-gradient(circle at center, transparent, rgba(30, 12, 5, .25));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(900px, 95%);
+    animation: heroIn .9s ease both;
+}
+
+@keyframes heroIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 19px;
+    margin-bottom: 23px;
+    color: #ffe6b6;
+    border: 1px solid rgba(255, 224, 167, .45);
+    background: rgba(255, 255, 255, .10);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+
+.hero h1 span {
+    color: #ffbd63;
+}
+
+.hero-subtitle {
+    margin-top: 13px;
+    color: #ffe0a4;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(15px, 2.5vw, 22px);
+    letter-spacing: .5px;
+}
+
+.hero-content > p {
+    max-width: 750px;
+    margin: 22px auto 0;
+    color: rgba(255,255,255,.93);
+    font-size: clamp(14px, 2vw, 17px);
+    line-height: 2;
+}
+
+.hero-buttons {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 175px;
+    padding: 14px 23px;
+    color: white;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-orange));
+    border-radius: 50px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(220, 115, 34, .28);
+    transition: var(--transition);
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgba(220, 115, 34, .4);
+}
+
+.hero-btn.secondary {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.45);
+    backdrop-filter: blur(8px);
+}
+
+.hero-btn.secondary:hover {
+    color: var(--brown);
+    background: white;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+.section-title {
+    text-align: center;
+    margin-bottom: 43px;
+    padding: 0 15px;
+}
+
+.section-kicker {
+    display: inline-block;
+    color: var(--deep-orange);
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.section-title h2 {
+    color: var(--brown);
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.section-title h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--deep-orange), var(--gold));
+}
+
+.section-title p {
+    color: var(--muted);
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 13px;
+}
+
+/* =========================================
+   ABOUT / EVENT DETAILS
+========================================= */
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.intro-text {
+    padding: 32px;
+    background: linear-gradient(145deg, #fff, #fff8ed);
+    border: 1px solid #f0dfc7;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.intro-text h3 {
+    color: var(--brown);
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.intro-text p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 2.05;
+    text-align: justify;
+}
+
+.intro-image {
+    padding: 12px;
+    border-radius: var(--radius);
+    background: white;
+    border: 1px solid #f0dfc7;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.intro-image:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.intro-image img {
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+/* =========================================
+   IMAGE SLIDER
+========================================= */
+.landscape-slider-section {
+    width: min(1150px, 94%);
+    margin: 30px auto 80px;
+}
+
+.slider-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.slider-heading h3 {
+    color: var(--brown);
+    font-size: clamp(24px, 4vw, 33px);
+    margin-bottom: 10px;
+}
+
+.slider-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.landscape-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+    max-height: 680px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2c1b13;
+    border: 5px solid white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-hover);
+}
+
+.landscape-slides {
+    position: absolute;
+    inset: 0;
+}
+
+.landscape-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.landscape-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.landscape-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    cursor: zoom-in;
+}
+
+.slider-control {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 50%;
+    background: rgba(73, 38, 19, .72);
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.slider-control:hover {
+    background: var(--saffron);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.slider-prev { left: 15px; }
+.slider-next { right: 15px; }
+
+.slider-caption {
+    text-align: center;
+    margin-top: 17px;
+    color: var(--deep-orange);
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   PHOTO GALLERY
+========================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    padding: 9px;
+    background: white;
+    border: 1px solid #f0e0cb;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    cursor: zoom-in;
+    transition: var(--transition);
+}
+
+.gallery-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--gold);
+}
+
+.gallery-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f5ead9;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .45s ease;
+}
+
+.gallery-card:hover .gallery-image img {
+    transform: scale(1.035);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(65, 32, 14, .25);
+    opacity: 0;
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+.gallery-card:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.view-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: white;
+    color: var(--deep-orange);
+    font-size: 18px;
+}
+
+/* =========================================
+   GALLERY LIGHTBOX
+========================================= */
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 75px 75px 35px;
+    background: rgba(24, 13, 8, .97);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.gallery-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox-top {
+    position: absolute;
+    top: 16px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 5;
+}
+
+.lightbox-counter {
+    color: #f7d28b;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lightbox-download,
+.lightbox-close {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lightbox-download:hover,
+.lightbox-close:hover {
+    color: var(--brown);
+    background: var(--gold-light);
+    transform: scale(1.07);
+}
+
+.lightbox-image-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.lightbox-image-wrapper img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 6;
+    transform: translateY(-50%);
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(245, 199, 107, .55);
+    border-radius: 50%;
+    color: var(--brown);
+    background: var(--gold-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lightbox-nav:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+
+/* =========================================
+   VIDEO GALLERY
+========================================= */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.video-card {
+    overflow: hidden;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #f0dfc7;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+    object-fit: contain;
+    background: #21160f;
+}
+
+.video-info {
+    padding: 18px 20px;
+}
+
+.video-info h3 {
+    color: var(--brown);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.video-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PORTRAIT VIDEO
+========================================= */
+.vertical-video-section {
+    padding: 80px 0;
+    background: linear-gradient(140deg, #402317, #71401f, #3c2117);
+}
+
+.vertical-video-section .section-title h2 {
+    color: #fff0d2;
+}
+
+.vertical-video-section .section-title h2::after {
+    background: linear-gradient(90deg, #e6ad4d, #fff0c6);
+}
+
+.vertical-video-section .section-title p,
+.vertical-video-section .section-kicker {
+    color: #f6d8a3;
+}
+
+.vertical-video-container {
+    display: flex;
+    justify-content: center;
+}
+
+.vertical-video-card {
+    width: min(520px, 100%);
+    padding: 18px;
+    border: 1px solid rgba(255, 224, 167, .25);
+    border-radius: 22px;
+    background: rgba(255,255,255,.07);
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    transition: var(--transition);
+}
+
+.vertical-video-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.vertical-video-frame {
+    width: min(100%, 390px);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #160e09;
+}
+
+.vertical-video-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 720px;
+    object-fit: contain;
+    background: #160e09;
+}
+
+.vertical-video-info {
+    padding: 20px 10px 5px;
+    text-align: center;
+}
+
+.vertical-video-info h3 {
+    color: #ffe3aa;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.vertical-video-info p {
+    color: #f4dfc4;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   FEATURED VIDEO
+========================================= */
+.landscape-video-section {
+    width: min(1150px, 94%);
+    margin: 75px auto;
+}
+
+.landscape-video-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.landscape-video-heading h3 {
+    color: var(--brown);
+    font-size: clamp(24px, 4vw, 33px);
+    margin: 10px 0;
+}
+
+.landscape-video-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.landscape-video-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #f0dfc7;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.landscape-video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.landscape-video-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #21160f;
+}
+
+.landscape-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 720px;
+    object-fit: contain;
+}
+
+.landscape-video-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 25px;
+}
+
+.landscape-video-text h4 {
+    color: var(--brown);
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.landscape-video-text p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.video-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    color: white;
+    background: linear-gradient(135deg, var(--saffron), var(--deep-orange));
+    border-radius: 40px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.video-download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+footer {
+    padding: 55px 20px 25px;
+    text-align: center;
+    color: #f8e6c9;
+    background: linear-gradient(135deg, #3b2116, #65351c);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.footer-logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.footer-logo h2 {
+    color: #ffe0a0;
+    font-family: "Poppins", sans-serif;
+    font-size: 21px;
+}
+
+footer p {
+    color: #ead6bb;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 12px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    padding: 9px 18px;
+    color: white;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--brown);
+    background: var(--gold-light);
+}
+
+/* =========================================
+   BACK & TOP BUTTONS
+========================================= */
+.back-btn,
+.top-btn {
+    position: fixed;
+    z-index: 4000;
+    right: 20px;
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(135deg, var(--saffron), var(--brown));
+    box-shadow: 0 7px 22px rgba(70, 35, 15, .25);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.back-btn {
+    bottom: 22px;
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: 8px;
+    padding: 12px 19px;
+    border-radius: 35px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.top-btn {
+    bottom: 82px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+}
+
+.top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-btn:hover,
+.top-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(70, 35, 15, .32);
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+@media (max-width: 900px) {
+    .intro-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-links a {
+        padding: 10px 9px;
+        font-size: 12px;
+    }
+
+    .logo h2 {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+@media (max-width: 700px) {
+    .navbar {
+        min-height: 68px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .logo h2 {
+        font-size: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 0 5%;
+        max-height: 0;
+        overflow: hidden;
+        background: rgba(255,250,241,.99);
+        box-shadow: 0 12px 20px rgba(60,30,10,.08);
+        transition: max-height .35s ease, padding .35s ease;
+    }
+
+    .nav-links.active {
+        max-height: 380px;
+        padding: 13px 5% 18px;
+    }
+
+    .nav-links a {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 680px;
+        min-height: 60svh;
+        padding-top: 110px;
+    }
+
+    .hero-bg {
+        opacity: .35;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-text {
+        padding: 23px;
+    }
+
+    .intro-text h3 {
+        font-size: 20px;
+    }
+
+    .intro-text p {
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .intro-image img {
+        max-height: 550px;
+    }
+
+    .landscape-slider-section {
+        margin: 25px auto 55px;
+    }
+
+    .landscape-slider {
+        aspect-ratio: 4 / 3;
+        min-height: 190px;
+        border-width: 3px;
+        border-radius: 16px;
+    }
+
+    .slider-control {
+        width: 36px;
+        height: 36px;
+    }
+
+    .slider-prev { left: 8px; }
+    .slider-next { right: 8px; }
+
+    .gallery-grid {
+        gap: 13px;
+    }
+
+    .gallery-card {
+        padding: 6px;
+        border-radius: 14px;
+    }
+
+    .gallery-image {
+        border-radius: 10px;
+        aspect-ratio: 1 / 1;
+    }
+
+    .gallery-overlay {
+        opacity: 1;
+        background: transparent;
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 7px;
+    }
+
+    .view-icon {
+        width: 31px;
+        height: 31px;
+        font-size: 13px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .video-info {
+        padding: 15px;
+    }
+
+    .vertical-video-section {
+        padding: 60px 0;
+    }
+
+    .vertical-video-card {
+        padding: 12px;
+    }
+
+    .landscape-video-section {
+        margin: 55px auto;
+    }
+
+    .landscape-video-info {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 17px;
+    }
+
+    .video-download-btn {
+        width: 100%;
+    }
+
+    .gallery-lightbox {
+        padding: 75px 43px 35px;
+    }
+
+    .lightbox-top {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .lightbox-download,
+    .lightbox-close {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .lightbox-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+    }
+
+    .lightbox-prev { left: 4px; }
+    .lightbox-next { right: 4px; }
+
+    .back-btn {
+        right: 13px;
+        bottom: 15px;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .top-btn {
+        right: 16px;
+        bottom: 68px;
+        width: 41px;
+        height: 41px;
+    }
+}
+
+@media (max-width: 380px) {
+    .logo h2 {
+        font-size: 13px;
+    }
+
+    .gallery-grid {
+        gap: 9px;
+    }
+
+    .hero-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+<header>
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="CSSSC NSTU Logo">
+            <h2>CSSSC NSTU 2025-2026</h2>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#videos">Videos</a>
+            <a href="#verticalVideos">Full Video</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </nav>
+</header>
+
+<!-- =========================================
+     HERO
+========================================= -->
+<section class="hero">
+
+    <img class="hero-bg"
+         src="shyama-hero.jpg"
+         alt=""
+         aria-hidden="true">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            🪔 Shyama Puja • CSSSC NSTU
+        </div>
+
+        <h1>শ্যামা <span>পূজা</span></h1>
+
+        <div class="hero-subtitle">
+            Shyama Puja & Diwali Festival
+        </div>
+
+        <p>
+            ভক্তি, আলো, প্রার্থনা ও আধ্যাত্মিকতার
+            পবিত্র আবহে Central Temple NSTU-তে
+            আয়োজিত শ্যামা পূজা ও দীপাবলি উৎসবের
+            স্মরণীয় মুহূর্তসমূহ।
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#gallery" class="hero-btn">
+                <i class="fa-regular fa-images"></i>
+                Explore Memories
+            </a>
+
+            <a href="#videos" class="hero-btn secondary">
+                <i class="fa-solid fa-play"></i>
+                Watch Videos
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     ABOUT / FESTIVAL DETAILS
+========================================= -->
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="section-title">
+            <span class="section-kicker">OUR CELEBRATION</span>
+            <h2>শ্যামা পূজা</h2>
+            <p>A celebration of devotion, light and togetherness</p>
+        </div>
+
+        <div class="intro-grid">
+
+            <div class="intro-text">
+
+                <h3>🪔 শ্যামা পূজা ও দীপাবলি</h3>
+
+                <p>
+
+                    🪔 <strong>নোবিপ্রবি কেন্দ্রীয় মন্দিরে প্রথমবারের মতো শ্যামা পূজার আয়োজন</strong><br><br>
+
+                    📅 <strong>২০ অক্টোবর ২০২৫ — শ্যামা পূজা</strong><br>
+
+                    পবিত্র গোধূলি তিথিতে মায়ের আরাধনার মধ্য দিয়ে শুরু হয় নোবিপ্রবি কেন্দ্রীয় মন্দিরের প্রথম শ্যামা পূজার এই পবিত্র আয়োজন।
+
+                    মায়ের আরাধনার পাশাপাশি মন্দির প্রাঙ্গণে প্রজ্বালিত হয় ১,০০০-এর অধিক প্রদীপ। হাজারো প্রদীপের আলোয় আলোকিত হয়ে ওঠে পুরো মন্দির প্রাঙ্গণ, সৃষ্টি হয় এক অপূর্ব ও আধ্যাত্মিক পরিবেশ। উৎসবের আনন্দকে আরও প্রাণবন্ত করে তোলে আতশবাজি ও অন্যান্য আয়োজন।
+
+                    পূজার অংশ হিসেবে অনুষ্ঠিত হয় পুষ্পাঞ্জলি ও প্রসাদ বিতরণ। সন্ধ্যায় আয়োজন করা হয় মনোমুগ্ধকর সাংস্কৃতিক সন্ধ্যা, যেখানে ধর্মীয় আবহের সঙ্গে সাংস্কৃতিক পরিবেশনা উৎসবকে করে তোলে আরও প্রাণবন্ত। বিশেষ আকর্ষণ হিসেবে অনুষ্ঠিত হয় ঐতিহ্যবাহী ধুনুচি নৃত্য।
+
+                    এই পবিত্র আয়োজনে উপস্থিত থেকে অনুষ্ঠানকে সমৃদ্ধ করেন দিব্যদূতি স্যার, পীযূষ স্যার ও দীপু স্যার।<br><br>
+
+                    🌺 <strong>২১ অক্টোবর ২০২৫ — প্রতিমা নিরঞ্জন</strong><br>
+
+                    শ্যামা পূজার আনুষ্ঠানিকতা শেষে ২১ অক্টোবর ২০২৫ অনুষ্ঠিত হয় মায়ের প্রতিমা নিরঞ্জন। ভক্তি ও শ্রদ্ধার সঙ্গে প্রতিমা নিরঞ্জনের মাধ্যমে সমাপ্তি ঘটে নোবিপ্রবি কেন্দ্রীয় মন্দিরের প্রথম শ্যামা পূজার এই স্মরণীয় আয়োজনের।
+
+                    ভক্তি, আলো, সংস্কৃতি ও সম্প্রীতির অপূর্ব সমন্বয়ে নোবিপ্রবি কেন্দ্রীয় মন্দিরের প্রথম শ্যামা পূজা হয়ে ওঠে একটি স্মরণীয় আয়োজন—যার প্রতিটি মুহূর্তে ছিল মায়ের প্রতি শ্রদ্ধা, ভক্তি ও ভালোবাসার প্রকাশ।
+
+                </p>
+
+            </div>
+
+            <div class="intro-image">
+                <img src="kali.jpg"
+                     alt="Shyama Puja and Diwali Festival"
+                     loading="lazy"
+                     data-lightbox>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     FEATURED PHOTO SLIDER
+========================================= -->
+<section class="landscape-slider-section">
+
+    <div class="slider-heading">
+        <span class="section-kicker">MEMORABLE MOMENTS</span>
+        <h3>স্মৃতির পাতায় বিশেষ মুহূর্ত</h3>
+        <p>
+            আয়োজনের সুন্দর ও স্মরণীয় মুহূর্তগুলো
+            আমাদের আনন্দ ও ভালোবাসার স্মৃতি বহন করে।
+        </p>
+    </div>
+
+    <div class="landscape-slider" id="photoSlider">
+
+        <div class="landscape-slides">
+
+            <div class="landscape-slide active">
+                <img src="kali1.jpg" alt="Shyama Puja Moment 1"
+                     data-lightbox fetchpriority="high">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="aroti.jpg" alt="Shyama Puja Moment 2"
+                     data-lightbox loading="lazy">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="ganesh-kali.jpeg" alt="Shyama Puja Moment 3"
+                     data-lightbox loading="lazy">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="puja.jpg" alt="Shyama Puja Moment 4"
+                     data-lightbox loading="lazy">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="deco.jpg" alt="Shyama Puja Moment 5"
+                     data-lightbox loading="lazy">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="1.jpg" alt="Shyama Puja Moment 6"
+                     data-lightbox loading="lazy">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="2.jpg" alt="Shyama Puja Moment 7"
+                     data-lightbox loading="lazy">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="3.jpg" alt="Shyama Puja Moment 8"
+                     data-lightbox loading="lazy">
+            </div>
+
+            <div class="landscape-slide">
+                <img src="mondir.jpg" alt="Shyama Puja Moment 9"
+                     data-lightbox loading="lazy">
+            </div>
+
+        </div>
+
+        <button class="slider-control slider-prev"
+                id="sliderPrev" aria-label="Previous slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="slider-control slider-next"
+                id="sliderNext" aria-label="Next slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <div class="slider-caption">
+        CENTRAL TEMPLE NSTU
+    </div>
+
+</section>
+
+<!-- =========================================
+     PHOTO GALLERY
+========================================= -->
+<section class="section cream-section" id="gallery">
+
+    <div class="container">
+
+        <div class="section-title">
+            <span class="section-kicker">PHOTO COLLECTION</span>
+            <h2>Photo Gallery</h2>
+            <p>Memories captured during Shyama Puja & Diwali Festival</p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="kali1.jpg" alt="Shyama Puja"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="ganesh-kali.jpeg" alt="Diwali Festival"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="aroti.jpg" alt="Shyama Puja Aroti"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="1.jpg" alt="Diwali Lights"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="2.jpg" alt="Shyama Puja Event"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="3.jpg" alt="Festival"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="bisorjon3.jpg" alt="Diwali Festival"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="bisorjon 1.jpg" alt="Puja"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="bisorjon2.jpg" alt="Festival"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="mondir.jpg" alt="Temple"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="dibbo.jpg" alt="Diwali"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-image">
+                    <img src="puja.jpg" alt="Puja Festival"
+                         loading="lazy" data-lightbox>
+                    <div class="gallery-overlay">
+                        <div class="view-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     GALLERY LIGHTBOX
+========================================= -->
+<div class="gallery-lightbox" id="galleryLightbox"
+     role="dialog" aria-modal="true" aria-label="Image preview">
+
+    <div class="lightbox-top">
+
+        <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+
+        <div class="lightbox-actions">
+
+            <a href="#" id="downloadImage"
+               class="lightbox-download"
+               download aria-label="Download image">
+                <i class="fa-solid fa-download"></i>
+            </a>
+
+            <button type="button" class="lightbox-close"
+                    id="lightboxClose" aria-label="Close image">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <button type="button" class="lightbox-nav lightbox-prev"
+            id="lightboxPrev" aria-label="Previous image">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="lightbox-image-wrapper">
+        <img src="" id="lightboxImg" alt="Gallery Preview">
+    </div>
+
+    <button type="button" class="lightbox-nav lightbox-next"
+            id="lightboxNext" aria-label="Next image">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+</div>
+
+<!-- =========================================
+     VIDEO GALLERY
+========================================= -->
+<section class="section" id="videos">
+
+    <div class="container">
+
+        <div class="section-title">
+            <span class="section-kicker">VIDEO COLLECTION</span>
+            <h2>Video Gallery</h2>
+            <p>Watch the memorable moments of Shyama Puja</p>
+        </div>
+
+        <div class="video-grid">
+
+            <div class="video-card">
+                <video controls preload="metadata" playsinline>
+                    <source src="deco.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+                <div class="video-info">
+                    <h3>Lighting Decoration</h3>
+                    <p>সাজসজ্জা ও আলোকসজ্জার বিশেষ মুহূর্ত।</p>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <video controls preload="metadata" playsinline>
+                    <source src="boron.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+                <div class="video-info">
+                    <h3>Protima Baron</h3>
+                    <p>মায়ের বরণ অনুষ্ঠানের স্মরণীয় মুহূর্ত।</p>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <video controls preload="metadata" playsinline>
+                    <source src="reel.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+                <div class="video-info">
+                    <h3>Puja Ceremony</h3>
+                    <p>পূজা আয়োজনের বিশেষ মুহূর্ত।</p>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <video controls preload="metadata" playsinline>
+                    <source src="bisorjon.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+                <div class="video-info">
+                    <h3>Matri Niranjon</h3>
+                    <p>প্রতিমা নিরঞ্জনের স্মরণীয় আয়োজন।</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     FULL PORTRAIT VIDEO
+========================================= -->
+<section class="section vertical-video-section" id="verticalVideos">
+
+    <div class="container">
+
+        <div class="section-title">
+            <span class="section-kicker">FESTIVAL MOMENTS</span>
+            <h2>সম্পূর্ণ পূজার ভিডিও</h2>
+            <p>Shyama Puja at NSTU Central Temple</p>
+        </div>
+
+        <div class="vertical-video-container">
+
+            <div class="vertical-video-card">
+
+                <div class="vertical-video-frame">
+                    <video src="fullpuja.mp4"
+                           controls
+                           playsinline
+                           preload="metadata">
+                        Your browser does not support video.
+                    </video>
+                </div>
+
+                <div class="vertical-video-info">
+                    <h3>Shyama Puja - 2025</h3>
+                    <p>
+                        Full moments of Shyama Puja at NSTU Central Temple.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     FEATURED LANDSCAPE VIDEO
+========================================= -->
+<section class="landscape-video-section">
+
+    <div class="landscape-video-heading">
+        <span class="section-kicker">SPECIAL MOMENTS</span>
+        <h3>অনুষ্ঠানের বিশেষ মুহূর্ত</h3>
+        <p>
+            এই সুন্দর মুহূর্তগুলো আমাদের স্মৃতিতে চিরকাল অমলিন হয়ে থাকবে।
+        </p>
+    </div>
+
+    <div class="landscape-video-card">
+
+        <div class="landscape-video-wrapper">
+            <video class="landscape-video"
+                   controls
+                   preload="metadata"
+                   playsinline>
+                <source src="Sema-Full.mp4" type="video/mp4">
+                আপনার ব্রাউজার ভিডিও সাপোর্ট করে না।
+            </video>
+        </div>
+
+        <div class="landscape-video-info">
+
+            <div class="landscape-video-text">
+                <h4>ভিডিওগ্রাফি: উৎস</h4>
+                <p>Central Temple NSTU | Special Moments</p>
+            </div>
+
+            <!-- Corrected download path -->
+            <a href="Sema-Full.mp4"
+               download="Central-Temple-Shyama-Puja.mp4"
+               class="video-download-btn">
+                <i class="fa-solid fa-download"></i>
+                Download Video
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+<footer id="contact">
+
+    <div class="footer-logo">
+        <img src="logo.png" alt="CSSSC Logo">
+        <h2>CSSSC NSTU</h2>
+    </div>
+
+    <p>
+        Central Shrine Sonatoni Student Council<br>
+        Noakhali Science and Technology University
+    </p>
+
+    <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=61568470510853"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-facebook-f"></i> Facebook
+        </a>
+
+        <a href="https://www.youtube.com/@NSTUCentralTemple"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-youtube"></i> YouTube
+        </a>
+    </div>
+
+    <p>Session 2025–2026</p>
+    <p>© All Rights Reserved | CSSSC NSTU</p>
+
+</footer>
+
+<!-- =========================================
+     FLOATING BUTTONS
+========================================= -->
+<button class="top-btn" id="topBtn" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<button class="back-btn" type="button"
+        onclick="window.location.href='/events.html'">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back 
+</button>
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+/* =====================================
+   BACK TO EVENTS
+===================================== */
+
+
+
+    /* =====================================
+       MOBILE NAVIGATION
+    ===================================== */
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+        const opened = navLinks.classList.toggle("active");
+
+        menuToggle.setAttribute("aria-expanded", opened);
+        menuToggle.innerHTML = opened
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+    });
+
+    /* =====================================
+       IMAGE LIGHTBOX
+       Includes gallery, slider and intro image
+    ===================================== */
+    const lightbox = document.getElementById("galleryLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const counter = document.getElementById("lightboxCounter");
+    const downloadLink = document.getElementById("downloadImage");
+
+    let images = [];
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    function refreshImages() {
+        images = Array.from(document.querySelectorAll("img[data-lightbox]"));
+    }
+
+    function showImage(index) {
+        if (!images.length) return;
+
+        currentIndex = (index + images.length) % images.length;
+
+        const selectedImage = images[currentIndex];
+        const imageURL = selectedImage.currentSrc || selectedImage.src;
+
+        lightboxImg.src = imageURL;
+        lightboxImg.alt = selectedImage.alt || "Gallery Image";
+
+        counter.textContent = (currentIndex + 1) + " / " + images.length;
+
+        downloadLink.href = imageURL;
+
+        const filename = imageURL.split("/").pop().split("?")[0];
+        downloadLink.download = filename || "CSSSC-Gallery-Image.jpg";
+    }
+
+    function openLightbox(image) {
+        refreshImages();
+
+        const index = images.indexOf(image);
+        if (index < 0) return;
+
+        showImage(index);
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    function changeLightboxImage(direction) {
+        showImage(currentIndex + direction);
+    }
+
+    document.querySelectorAll("img[data-lightbox]").forEach(function (image) {
+        image.addEventListener("click", function () {
+            openLightbox(image);
+        });
+
+        image.style.cursor = "zoom-in";
+    });
+
+    document.getElementById("lightboxClose")
+        .addEventListener("click", closeLightbox);
+
+    document.getElementById("lightboxPrev")
+        .addEventListener("click", function () {
+            changeLightboxImage(-1);
+        });
+
+    document.getElementById("lightboxNext")
+        .addEventListener("click", function () {
+            changeLightboxImage(1);
+        });
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    /* Keyboard navigation */
+    document.addEventListener("keydown", function (event) {
+        if (!lightbox.classList.contains("active")) return;
+
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowRight") changeLightboxImage(1);
+        if (event.key === "ArrowLeft") changeLightboxImage(-1);
+    });
+
+    /* Mobile swipe navigation */
+    lightbox.addEventListener("touchstart", function (event) {
+        if (!event.changedTouches.length) return;
+
+        touchStartX = event.changedTouches[0].screenX;
+        touchStartY = event.changedTouches[0].screenY;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", function (event) {
+        if (!event.changedTouches.length) return;
+
+        const endX = event.changedTouches[0].screenX;
+        const endY = event.changedTouches[0].screenY;
+
+        const diffX = endX - touchStartX;
+        const diffY = endY - touchStartY;
+
+        if (Math.abs(diffX) > 55 &&
+            Math.abs(diffX) > Math.abs(diffY)) {
+            changeLightboxImage(diffX < 0 ? 1 : -1);
+        }
+    }, { passive: true });
+
+    /* =====================================
+       AUTOMATIC PHOTO SLIDER
+    ===================================== */
+    const slider = document.getElementById("photoSlider");
+    const slides = Array.from(
+        slider.querySelectorAll(".landscape-slide")
+    );
+
+    let slideIndex = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+        slides.forEach(function (slide) {
+            slide.classList.remove("active");
+        });
+
+        slideIndex = (index + slides.length) % slides.length;
+        slides[slideIndex].classList.add("active");
+    }
+
+    function nextSlide() {
+        showSlide(slideIndex + 1);
+    }
+
+    function previousSlide() {
+        showSlide(slideIndex - 1);
+    }
+
+    function startSlider() {
+        clearInterval(sliderTimer);
+        sliderTimer = setInterval(nextSlide, 4000);
+    }
+
+    document.getElementById("sliderNext").addEventListener("click", function () {
+        nextSlide();
+        startSlider();
+    });
+
+    document.getElementById("sliderPrev").addEventListener("click", function () {
+        previousSlide();
+        startSlider();
+    });
+
+    slider.addEventListener("mouseenter", function () {
+        clearInterval(sliderTimer);
+    });
+
+    slider.addEventListener("mouseleave", startSlider);
+
+    startSlider();
+
+    /* =====================================
+       SCROLL TO TOP
+    ===================================== */
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 450) {
+            topBtn.classList.add("show");
+        } else {
+            topBtn.classList.remove("show");
+        }
+    }, { passive: true });
+
+    topBtn.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    /* =====================================
+       PAUSE OTHER VIDEOS
+    ===================================== */
+    const videos = document.querySelectorAll("video");
+
+    videos.forEach(function (video) {
+        video.addEventListener("play", function () {
+            videos.forEach(function (otherVideo) {
+                if (otherVideo !== video) {
+                    otherVideo.pause();
+                }
+            });
+        });
+    });
+
+});
+
+
+</script>
+
+</body>
+</html>
